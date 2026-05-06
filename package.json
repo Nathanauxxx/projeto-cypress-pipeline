@@ -1,0 +1,14 @@
+{
+  "name": "projeto-cypress-pipeline",
+  "version": "1.0.0",
+  "description": "Projeto de exemplo com pipeline Cypress",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test": "cypress run --browser chrome",
+    "test:headed": "cypress run --headed --browser chrome"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0"
+  }
+}

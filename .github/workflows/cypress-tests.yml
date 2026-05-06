@@ -1,0 +1,55 @@
+# .github/workflows/cypress-tests.yml
+name: Pipeline Cypress E2E Tests
+# Quando a pipeline será executada
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+# Definição dos jobs
+jobs:
+  cypress-run:
+    # Sistema operacional
+    runs-on: ubuntu-22.04
+    
+    # Nome do job
+    name: Testes E2E com Cypress
+    
+    steps:
+      # 1. Faz checkout do código
+      - name: Checkout do código
+        uses: actions/checkout@v4
+      
+      # 2. Configura o Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      # 3. Instala as dependências
+      - name: Instalar dependências
+        run: npm ci
+      
+      # 4. Executa os testes Cypress
+      - name: Executar testes Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          headed: false
+      
+      # 5. Upload de screenshots em caso de falha
+      - name: Upload de screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+      
+      # 6. Upload de vídeos dos testes
+      - name: Upload de vídeos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-videos
+          path: cypress/videos
